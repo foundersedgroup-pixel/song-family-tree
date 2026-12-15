@@ -157,13 +157,22 @@ bundled. For a durable cache, swap `src/lib/db.ts` for a hosted database; nothin
 
 ## About the seed data
 
-`data/seed.json` is generated from [`scripts/build-seed.mjs`](scripts/build-seed.mjs). It holds only
-widely documented, credited borrowings, and anything we weren't confident about was left out (for
-example, several commonly claimed Amen-break uses). The build environment couldn't reach
-MusicBrainz or Wikipedia, so the entries haven't been re-checked against them automatically. Each
-relation is marked `"source": "seed"`, and live Genius/MusicBrainz data is merged on top when keys
-are set. If you spot an error, fix it in the script and run `npm run seed`. The script refuses to
-write a relation where the borrower is older than its source.
+`data/seed.json` is generated from [`scripts/build-seed.mjs`](scripts/build-seed.mjs). Every
+relation and year was checked against Wikipedia and MusicBrainz (December 2026):
+
+- **Relations:** each one is named in the Wikipedia article for the borrower, the source, or the
+  album it appeared on (for example, the *Amen break* article for the Amen lineage). Two relations
+  that neither Wikipedia nor MusicBrainz's sample credits confirmed were removed: Oasis's
+  "D'You Know What I Mean?" and Shy FX & UK Apache's "Original Nuttah" sampling the Amen break.
+  They were replaced by two uses the Amen break article does name: Salt-N-Pepa's "I Desire" and
+  Rob Base & DJ E-Z Rock's "Keep It Going Now".
+- **Years:** compared with the earliest MusicBrainz release; the six that disagreed were checked
+  against Wikipedia, which confirmed the seed year each time (MusicBrainz's search had matched a
+  later reissue).
+
+Each relation is marked `"source": "seed"`, and live Genius/MusicBrainz data is merged on top when
+keys are set. If you spot an error, fix it in the script and run `npm run seed`. The script refuses
+to write a relation where the borrower is older than its source.
 
 ## Known limits
 

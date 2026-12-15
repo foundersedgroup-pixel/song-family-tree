@@ -19,16 +19,16 @@
       "year": 1988
     },
     {
-      "id": "shy-fx-and-uk-apache--original-nuttah",
-      "title": "Original Nuttah",
-      "artist": "Shy FX & UK Apache",
-      "year": 1994
+      "id": "salt-n-pepa--i-desire",
+      "title": "I Desire",
+      "artist": "Salt-N-Pepa",
+      "year": 1986
     },
     {
-      "id": "oasis--d-you-know-what-i-mean",
-      "title": "D'You Know What I Mean?",
-      "artist": "Oasis",
-      "year": 1997
+      "id": "rob-base-and-dj-e-z-rock--keep-it-going-now",
+      "title": "Keep It Going Now",
+      "artist": "Rob Base & DJ E-Z Rock",
+      "year": 1988
     },
     {
       "id": "james-brown--funky-drummer",
@@ -527,14 +527,14 @@
       "source": "seed"
     },
     {
-      "from": "shy-fx-and-uk-apache--original-nuttah",
+      "from": "salt-n-pepa--i-desire",
       "to": "the-winstons--amen-brother",
       "type": "sample",
       "element": "drum break",
       "source": "seed"
     },
     {
-      "from": "oasis--d-you-know-what-i-mean",
+      "from": "rob-base-and-dj-e-z-rock--keep-it-going-now",
       "to": "the-winstons--amen-brother",
       "type": "sample",
       "element": "drum break",
@@ -551,7 +551,7 @@
       "from": "sinead-o-connor--i-am-stretched-on-your-grave",
       "to": "james-brown--funky-drummer",
       "type": "sample",
-      "element": "drum break",
+      "element": "drum loop",
       "source": "seed"
     },
     {

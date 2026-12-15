@@ -43,14 +43,14 @@ function lineage(name, root) {
 const amen = song("The Winstons", "Amen, Brother", 1969);
 rel(song("Mantronix", "King of the Beats", 1988), amen, "sample", "drum break");
 rel(song("N.W.A", "Straight Outta Compton", 1988), amen, "sample", "drum break");
-rel(song("Shy FX & UK Apache", "Original Nuttah", 1994), amen, "sample", "drum break");
-rel(song("Oasis", "D'You Know What I Mean?", 1997), amen, "sample", "drum break");
+rel(song("Salt-N-Pepa", "I Desire", 1986), amen, "sample", "drum break");
+rel(song("Rob Base & DJ E-Z Rock", "Keep It Going Now", 1988), amen, "sample", "drum break");
 lineage("The Amen break", amen);
 
 // ── Funky Drummer ─────────────────────────────────────────────────
 const funky = song("James Brown", "Funky Drummer", 1970);
 rel(song("Public Enemy", "Fight the Power", 1989), funky, "sample", "drum break");
-rel(song("Sinéad O'Connor", "I Am Stretched on Your Grave", 1990), funky, "sample", "drum break");
+rel(song("Sinéad O'Connor", "I Am Stretched on Your Grave", 1990), funky, "sample", "drum loop");
 rel(song("LL Cool J", "Mama Said Knock You Out", 1990), funky, "sample", "drum break");
 rel(song("George Michael", "Freedom! '90", 1990), funky, "sample", "drum loop");
 lineage("Funky Drummer", funky);

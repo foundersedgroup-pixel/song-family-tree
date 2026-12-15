@@ -132,3 +132,25 @@ describe("GraphStore merging", () => {
     expect(store.getSong("g-123")?.year).toBe(1995);
   });
 });
+
+describe("describePath", async () => {
+  const { describePath } = await import("./pathView");
+  const store = seedStore();
+  const id = (q: string) => store.search(q)[0].id;
+
+  it("explains each link in plain words", () => {
+    const v = describePath(store, id("Cola Bottle Baby"), id("Stronger Kanye"), false);
+    expect(v.found).toBe(true);
+    expect(v.steps.map((s) => s.link?.sentence)).toEqual([
+      undefined,
+      "“Harder, Better, Faster, Stronger” samples the keyboard riff of “Cola Bottle Baby”",
+      "“Stronger” samples the vocal hook of “Harder, Better, Faster, Stronger”",
+    ]);
+  });
+
+  it("can hop through a shared artist", () => {
+    const v = describePath(store, id("Funky Drummer"), id("Nothing Compares 2 U Sinead"), true);
+    expect(v.found).toBe(true);
+    expect(v.steps.some((s) => s.link?.kind === "same-artist")).toBe(true);
+  });
+});

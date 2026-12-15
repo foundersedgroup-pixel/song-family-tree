@@ -1,13 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b1020;
-  --foreground: #e2e8f0;
+  --background: #0a0a0a;
+  --surface: #121212;
+  --card: #181818;
+  --card-hover: #242424;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #1ed760;
+  --accent-strong: #3be477;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -22,6 +33,129 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+::selection {
+  background: rgb(30 215 96 / 0.35);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+
 .graph-canvas {
   touch-action: none;
+}
+
+/* Deep stage behind the graph: a soft vignette so the web glows. */
+.graph-stage {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(30 215 96 / 0.05), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, #111113 0%, #070708 70%, #040405 100%);
+}
+
+/* Hero backdrop: song-colored wash that fades into the page. */
+.hero-wash {
+  background: linear-gradient(180deg, var(--wash, #1f3d2b) 0%, color-mix(in oklab, var(--wash, #1f3d2b) 45%, transparent) 55%, transparent 100%);
+}
+
+/* Floating blurred color blobs. */
+.aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 140%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.aurora span {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) { background: #1ed760; left: -8%; top: -18%; }
+.aurora span:nth-child(2) { background: #7c3aed; right: -12%; top: -8%; animation-duration: 28s; animation-delay: -6s; opacity: 0.25; }
+.aurora span:nth-child(3) { background: #0ea5e9; left: 30%; top: 20%; animation-duration: 32s; animation-delay: -12s; opacity: 0.18; }
+
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, 4%, 0) scale(1.08); }
+  100% { transform: translate3d(-4%, 8%, 0) scale(0.95); }
+}
+
+/* Equalizer bars, used as a loading indicator. */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+.eq i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: eq 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.eq i:nth-child(2) { animation-delay: -0.3s; }
+.eq i:nth-child(3) { animation-delay: -0.6s; }
+.eq i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+.tip-pop { animation: pop 0.16s ease-out; }
+@keyframes pop {
+  /* Only opacity/scale: Tailwind's translate utilities use the separate translate property. */
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.fade-up { animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sheet-up { animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Cards that lift and reveal a round accent button on hover (playlist-tile style). */
+.tile { transition: background-color 0.2s ease, transform 0.2s ease; }
+.tile:hover { background: var(--card-hover); }
+.tile .tile-fab {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.tile:hover .tile-fab,
+.tile:focus-visible .tile-fab { opacity: 1; transform: none; }
+@media (hover: none) {
+  .tile .tile-fab { opacity: 1; transform: none; }
+}
+
+/* Ticking accent shimmer for headline text. */
+.shine {
+  background: linear-gradient(90deg, #fff 0%, #fff 40%, #b9f5cd 50%, #fff 60%, #fff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s linear infinite;
+}
+@keyframes shine {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span, .eq i, .shine, .fade-up, .sheet-up, .tip-pop { animation: none !important; }
 }

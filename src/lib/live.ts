@@ -125,7 +125,13 @@ export async function resolveSongId(rawId: string, store: GraphStore = getStore(
  * and for the songs in the inner generations, breadth-first, up to a budget so
  * one request never fans out into hundreds of API calls.
  */
-export async function prepareGraph(centerId: string, depth: number, store: GraphStore = getStore(), budget = 12) {
+export async function prepareGraph(
+  centerId: string,
+  depth: number,
+  store: GraphStore = getStore(),
+  budget = 12,
+  scope: "lineage" | "web" = "lineage",
+) {
   if (!geniusEnabled()) return;
   await ensureRelations(centerId, { musicbrainz: true }, store);
   let frontier = [{ id: centerId, dir: "both" as "up" | "down" | "both" }];
@@ -138,7 +144,7 @@ export async function prepareGraph(centerId: string, depth: number, store: Graph
       for (const n of [...ups, ...downs]) {
         if (seen.has(n.id)) continue;
         seen.add(n.id);
-        next.push(n);
+        next.push(scope === "web" ? { id: n.id, dir: "both" } : n);
       }
     }
     const batch = next.slice(0, budget);

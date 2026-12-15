@@ -1,12 +1,13 @@
 import type { RelationType } from "./types";
 
-export const RELATION_COLORS: Record<RelationType | "more", string> = {
+export const RELATION_COLORS: Record<RelationType | "more" | "artist", string> = {
   sample: "#38bdf8", // sky
   interpolation: "#a78bfa", // violet
   replay: "#2dd4bf", // teal
   cover: "#f87171", // red
   remix: "#fb923c", // orange
-  more: "#64748b",
+  more: "#71717a",
+  artist: "#d4d4d8",
 };
 
 export const RELATION_LABELS: Record<RelationType, string> = {

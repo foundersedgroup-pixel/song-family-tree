@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ShuffleIcon } from "./Icons";
 
 export function RandomLineageButton({ className = "" }: { className?: string }) {
   const router = useRouter();
@@ -20,9 +21,10 @@ export function RandomLineageButton({ className = "" }: { className?: string }) 
           setBusy(false);
         }
       }}
-      className={`rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-medium text-slate-100 hover:bg-slate-700 disabled:opacity-60 ${className}`}
+      className={`inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-7 text-sm font-bold text-black shadow-[0_8px_30px_rgba(30,215,96,0.35)] transition hover:scale-[1.04] hover:bg-accent-strong active:scale-100 disabled:opacity-60 ${className}`}
     >
-      {busy ? "Picking…" : "🎲 Random famous lineage"}
+      <ShuffleIcon size={18} />
+      {busy ? "Picking…" : "Random famous lineage"}
     </button>
   );
 }

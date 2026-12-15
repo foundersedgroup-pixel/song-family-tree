@@ -1,8 +1,17 @@
 import type { GraphStore } from "./store";
+import { artistLinks } from "./artistLinks";
 import type { AppMode, GraphEdge, GraphNode, GraphPayload, Relation, RelationType } from "./types";
 
 export const MAX_NODES = 60;
 export const MAX_DEPTH = 3;
+
+/**
+ * "lineage": straight up (sources of sources) and straight down (borrowers of
+ * borrowers) from the center.
+ * "web": follows every relation in both directions at each step, so siblings
+ * (other songs that borrowed the same source) and cousins show up too.
+ */
+export type GraphScope = "lineage" | "web";
 
 const VERB: Record<RelationType, string> = {
   sample: "samples",
@@ -39,16 +48,18 @@ export function buildGraph(
   store: GraphStore,
   centerId: string,
   depth = 1,
-  opts: { maxNodes?: number; mode?: AppMode } = {},
+  opts: { maxNodes?: number; mode?: AppMode; scope?: GraphScope } = {},
 ): GraphPayload | null {
   const maxNodes = opts.maxNodes ?? MAX_NODES;
+  const scope = opts.scope ?? "lineage";
   const center = store.getSong(centerId);
   if (!center) return null;
   depth = Math.max(1, Math.min(MAX_DEPTH, Math.floor(depth) || 1));
 
   const nodes = new Map<string, GraphNode>();
   const edges = new Map<string, GraphEdge>();
-  const overflow = new Map<string, { dir: "up" | "down"; ids: Set<string> }>();
+  // Keyed by `${parentId}|${dir}` so one song can overflow both ways.
+  const overflow = new Map<string, { parentId: string; dir: "up" | "down"; ids: Set<string> }>();
 
   const addNode = (id: string, generation: number) => {
     const s = store.getSong(id)!;
@@ -81,21 +92,29 @@ export function buildGraph(
   };
 
   addNode(center.id, 0);
-  let upFrontier = [center.id];
-  let downFrontier = [center.id];
   let truncated = false;
 
-  for (let level = 1; level <= depth; level++) {
-    const nextUp: string[] = [];
-    const nextDown: string[] = [];
-    // Interleave so ancestors and descendants share the node budget fairly.
+  // Each frontier item says which way(s) to keep walking from that song.
+  type Step = { id: string; dir: "up" | "down" | "both" };
+  let frontier: Step[] = [{ id: center.id, dir: "both" }];
+
+  for (let level = 1; level <= depth && frontier.length; level++) {
+    // Interleave ups and downs so ancestors and descendants share the node budget fairly.
     const work: { id: string; dir: "up" | "down" }[] = [];
-    const maxLen = Math.max(upFrontier.length, downFrontier.length);
-    for (let i = 0; i < maxLen; i++) {
-      if (upFrontier[i]) work.push({ id: upFrontier[i], dir: "up" });
-      if (downFrontier[i]) work.push({ id: downFrontier[i], dir: "down" });
+    for (const step of frontier) {
+      if (step.dir !== "down") work.push({ id: step.id, dir: "up" });
+      if (step.dir !== "up") work.push({ id: step.id, dir: "down" });
     }
-    for (const { id, dir } of work) {
+    const ups = work.filter((w) => w.dir === "up");
+    const downs = work.filter((w) => w.dir === "down");
+    const ordered: typeof work = [];
+    for (let i = 0; i < Math.max(ups.length, downs.length); i++) {
+      if (ups[i]) ordered.push(ups[i]);
+      if (downs[i]) ordered.push(downs[i]);
+    }
+
+    const next: Step[] = [];
+    for (const { id, dir } of ordered) {
       const rels = dir === "up" ? store.upstream(id) : store.downstream(id);
       const sorted = [...rels].sort((a, b) => {
         const sa = store.getSong(dir === "up" ? a.to : a.from)?.year ?? 9999;
@@ -110,21 +129,28 @@ export function buildGraph(
         }
         if (nodes.size >= maxNodes) {
           truncated = true;
-          const o = overflow.get(id) ?? { dir, ids: new Set<string>() };
+          const key = `${id}|${dir}`;
+          const o = overflow.get(key) ?? { parentId: id, dir, ids: new Set<string>() };
           o.ids.add(other);
-          overflow.set(id, o);
+          overflow.set(key, o);
           continue;
         }
-        addNode(other, dir === "up" ? -level : level);
+        const gen = nodes.get(id)!.generation + (dir === "up" ? -1 : 1);
+        addNode(other, gen);
         addEdge(rel);
-        (dir === "up" ? nextUp : nextDown).push(other);
+        next.push({ id: other, dir: scope === "web" ? "both" : dir });
       }
     }
-    upFrontier = nextUp;
-    downFrontier = nextDown;
+    frontier = next;
   }
 
-  for (const [parentId, { dir, ids }] of overflow) {
+  // Every relation between two songs already on screen, even ones the walk
+  // didn't travel (e.g. two descendants where one also borrowed from the other).
+  for (const id of nodes.keys()) {
+    for (const rel of store.upstream(id)) if (nodes.has(rel.to)) addEdge(rel);
+  }
+
+  for (const { parentId, dir, ids } of overflow.values()) {
     const parent = nodes.get(parentId)!;
     const moreId = `more:${parentId}:${dir}`;
     nodes.set(moreId, {
@@ -146,13 +172,21 @@ export function buildGraph(
     });
   }
 
+  // In the web view, also thread together on-screen songs that share an artist.
+  const allEdges = [...edges.values()];
+  if (scope === "web") {
+    const songs = [...nodes.values()].filter((n) => n.kind === "song");
+    allEdges.push(...artistLinks(songs, allEdges));
+  }
+
   return {
     center: center.id,
     depth,
     nodes: [...nodes.values()],
-    edges: [...edges.values()],
+    edges: allEdges,
     truncated,
     mode: opts.mode ?? "seed",
+    scope,
   };
 }
 

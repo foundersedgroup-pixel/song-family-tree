@@ -1,7 +1,7 @@
 import type { Core, NodeSingular } from "cytoscape";
 
-export const ROW_H = 96;
-export const COL_W = 184;
+export const ROW_H = 132;
+export const COL_W = 176;
 
 /**
  * Timeline layout: dagre decides the left-to-right order (fewest crossings),

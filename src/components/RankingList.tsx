@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { RatingBadge } from "./RatingBadge";
+import { SongArt } from "./SongArt";
+import { ArrowIcon } from "./Icons";
 import type { RankingEntry } from "@/lib/rankings";
 
 export type RankingKind = "mostOriginal" | "mostInspired" | "mostInfluential";
@@ -25,31 +27,39 @@ function stat(kind: RankingKind, e: RankingEntry) {
   return `${e.descendants} descendant${e.descendants === 1 ? "" : "s"}${all}`;
 }
 
+/** Track-list style ranking rows. */
 export function RankingList({ kind, entries, compact = false }: { kind: RankingKind; entries: RankingEntry[]; compact?: boolean }) {
   if (!entries.length) {
-    return <p className="text-sm text-slate-500">Nothing here yet. Explore a few songs and check back.</p>;
+    return <p className="px-2 text-sm text-zinc-500">Nothing here yet. Explore a few songs and check back.</p>;
   }
   return (
-    <ol className="space-y-1.5">
+    <ol>
       {entries.map((e, i) => (
         <li key={e.song.id}>
           <Link
             href={`/song/${encodeURIComponent(e.song.id)}`}
-            className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-2 hover:border-slate-600"
+            className="group flex items-center gap-3 rounded-md px-2 py-2 transition hover:bg-white/[0.08] focus:outline-none focus-visible:bg-white/10"
           >
-            <span className="w-6 shrink-0 text-right font-mono text-sm text-slate-500">{i + 1}</span>
+            <span className="relative grid w-6 shrink-0 place-items-center text-sm tabular-nums text-zinc-400">
+              <span className="group-hover:opacity-0">{i + 1}</span>
+              <ArrowIcon size={16} className="absolute text-white opacity-0 group-hover:opacity-100" />
+            </span>
+            <SongArt id={e.song.id} title={e.song.title} size={compact ? 40 : 48} className="!rounded" />
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium text-slate-100">{e.song.title}</span>
-              <span className="block truncate text-xs text-slate-400">
+              <span className="block truncate font-semibold text-white group-hover:underline">{e.song.title}</span>
+              <span className="block truncate text-xs text-zinc-400">
                 {e.song.artist}
                 {e.song.year ? ` · ${e.song.year}` : ""}
-                {compact ? "" : ` · ${stat(kind, e)}`}
+                {compact ? "" : <span className="sm:hidden"> · {stat(kind, e)}</span>}
               </span>
             </span>
             {compact ? (
-              <span className="shrink-0 text-xs text-slate-400">{stat(kind, e)}</span>
+              <span className="shrink-0 text-xs text-zinc-400">{stat(kind, e)}</span>
             ) : (
-              <RatingBadge rating={e.rating} score={e.score} />
+              <>
+                <span className="hidden w-44 shrink-0 text-right text-sm text-zinc-400 sm:block">{stat(kind, e)}</span>
+                <RatingBadge rating={e.rating} score={e.score} />
+              </>
             )}
           </Link>
         </li>

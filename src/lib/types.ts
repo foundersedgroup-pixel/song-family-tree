@@ -75,7 +75,8 @@ export type GraphEdge = {
   source: string;
   /** Newer song (the borrower). */
   target: string;
-  type: RelationType | "more";
+  /** "artist" = a faint same-artist thread (not a borrowing); "more" = overflow link. */
+  type: RelationType | "more" | "artist";
   element?: string;
   /** Human sentence, e.g. "Ice Ice Baby samples the bassline of Under Pressure". */
   label: string;
@@ -88,6 +89,8 @@ export type GraphPayload = {
   edges: GraphEdge[];
   truncated: boolean;
   mode: AppMode;
+  /** "lineage" = straight up/down only; "web" = siblings and cousins too. */
+  scope?: "lineage" | "web";
 };
 
 export type AppMode = "seed" | "live";

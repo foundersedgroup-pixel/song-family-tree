@@ -5,6 +5,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { RatingBadge } from "./RatingBadge";
 import { Disclaimer } from "./Disclaimer";
 import { FactsSection } from "./FactsSection";
+import { SongArt } from "./SongArt";
+import { BranchIcon, CloseIcon, ExternalIcon, WebIcon } from "./Icons";
+import { songArt } from "@/lib/art";
 import { RELATION_COLORS } from "@/lib/relationStyle";
 import type { RatingResult, Relation, Song } from "@/lib/types";
 
@@ -27,6 +30,7 @@ export function SidePanel({
   onExpand,
   onSelect,
   onClose,
+  expandLabel,
 }: {
   songId: string | null;
   centerId: string;
@@ -35,6 +39,8 @@ export function SidePanel({
   onExpand: (id: string) => void;
   onSelect: (id: string) => void;
   onClose: () => void;
+  /** Replaces "Expand this branch" (e.g. in the Universe, where it opens the song's page). */
+  expandLabel?: string;
 }) {
   const [state, setState] = useState<LoadState | null>(null);
   const [retry, setRetry] = useState(0);
@@ -55,12 +61,17 @@ export function SidePanel({
 
   if (!songId) {
     return (
-      <aside className="hidden w-[360px] shrink-0 border-l border-slate-800 bg-slate-950/60 p-5 text-sm text-slate-400 md:block">
-        <p className="font-medium text-slate-200">Tap any song in the tree</p>
-        <p className="mt-2">
-          You&apos;ll see its story, its originality rating and listen links. You can also expand its branch to grow the
-          tree.
-        </p>
+      <aside className="hidden w-[340px] shrink-0 bg-surface p-4 text-sm text-zinc-400 md:block">
+        <div className="rounded-xl bg-card p-5">
+          <span className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-accent/15 text-accent">
+            <WebIcon size={26} />
+          </span>
+          <p className="text-base font-bold text-white">Tap any song in the web</p>
+          <p className="mt-2 leading-relaxed">
+            Hover to light up its connections. Tap to see its story, originality rating and listen links, then expand its
+            branch to grow the web.
+          </p>
+        </div>
       </aside>
     );
   }
@@ -71,17 +82,22 @@ export function SidePanel({
   return (
     <aside
       aria-label="Song details"
-      className="fixed inset-x-0 bottom-0 z-40 max-h-[62dvh] overflow-y-auto overscroll-contain rounded-t-2xl border-t border-slate-700 bg-slate-950 p-5 shadow-2xl md:static md:z-auto md:max-h-none md:w-[380px] md:shrink-0 md:rounded-none md:border-l md:border-t-0 md:border-slate-800 md:shadow-none"
+      key={songId}
+      className="sheet-up fixed inset-x-0 bottom-0 z-40 max-h-[58dvh] overflow-y-auto overscroll-contain rounded-t-2xl bg-[#161616] shadow-[0_-16px_48px_rgba(0,0,0,0.7)] ring-1 ring-white/10 md:static md:z-auto md:max-h-none md:w-[360px] md:shrink-0 md:animate-none md:rounded-none md:shadow-none md:ring-0"
+      style={{ backgroundImage: `linear-gradient(180deg, color-mix(in oklab, ${songArt(songId).base} 55%, transparent) 0px, transparent 260px)` }}
     >
-      <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-700 md:hidden" aria-hidden />
+      <div className="sticky top-0 z-10 flex justify-center pt-2 md:hidden" aria-hidden>
+        <div className="h-1.5 w-10 rounded-full bg-white/25" />
+      </div>
       <button
         type="button"
         onClick={onClose}
         aria-label="Close details"
-        className="absolute right-3 top-3 rounded-full p-2 text-slate-400 hover:bg-slate-800 hover:text-white"
+        className="absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-zinc-300 transition hover:scale-105 hover:bg-black/70 hover:text-white"
       >
-        ✕
+        <CloseIcon size={18} />
       </button>
+      <div className="p-4 pt-3 md:pt-5">
 
       {!current && <PanelSkeleton />}
       {current?.error && (
@@ -90,7 +106,7 @@ export function SidePanel({
           <button
             type="button"
             onClick={() => setRetry((r) => r + 1)}
-            className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm hover:bg-slate-700"
+            className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold hover:bg-white/20"
           >
             Try again
           </button>
@@ -98,17 +114,22 @@ export function SidePanel({
       )}
       {d && (
         <div className="space-y-5">
-          <header className="pr-8">
-            <h2 className="text-lg font-semibold leading-tight text-slate-50">{d.song.title}</h2>
-            <p className="text-sm text-slate-400">
-              {d.song.artist}
-              {d.song.year ? ` · ${d.song.year}` : ""}
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+          <header>
+            <div className="flex items-end gap-4 pr-10">
+              <SongArt id={d.song.id} title={d.song.title} size={104} className="!rounded-lg" />
+              <div className="min-w-0 pb-1">
+                <h2 className="line-clamp-3 text-xl font-black leading-tight text-white">{d.song.title}</h2>
+                <p className="mt-0.5 truncate text-sm font-medium text-zinc-300">
+                  {d.song.artist}
+                  {d.song.year ? ` · ${d.song.year}` : ""}
+                </p>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               <RatingBadge rating={d.rating.rating} score={d.rating.score} size="lg" />
             </div>
             {d.rating.deductions.length > 0 && (
-              <ul className="mt-2 space-y-0.5 text-xs text-slate-400">
+              <ul className="mt-2 space-y-0.5 text-xs text-zinc-400">
                 {d.rating.deductions.map((x, i) => (
                   <li key={i}>
                     −{x.points} for {x.type}
@@ -126,14 +147,15 @@ export function SidePanel({
               type="button"
               disabled={expanded || expanding}
               onClick={() => onExpand(d.song.id)}
-              className="rounded-lg bg-fuchsia-600 px-3 py-2 text-sm font-medium text-white hover:bg-fuchsia-500 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-300"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-black transition hover:scale-105 hover:bg-accent-strong disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-300 disabled:hover:scale-100"
             >
-              {expanding ? "Expanding…" : expanded ? "Branch expanded" : "Expand this branch"}
+              <BranchIcon size={16} />
+              {expandLabel ?? (expanding ? "Expanding…" : expanded ? "Branch expanded" : "Expand this branch")}
             </button>
-            {d.song.id !== centerId && (
+            {d.song.id !== centerId && !expandLabel && (
               <Link
                 href={`/song/${encodeURIComponent(d.song.id)}`}
-                className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800"
+                className="rounded-full px-4 py-2 text-sm font-bold text-white ring-1 ring-white/30 transition hover:scale-105 hover:ring-white"
               >
                 Center the tree here
               </Link>
@@ -145,8 +167,8 @@ export function SidePanel({
           <RelationList title="Borrowed from" rows={d.upstream} pick={(r) => r.to} onSelect={onSelect} empty="No known sources: as far as public databases know, this one's original." />
           <RelationList title="Borrowed by" rows={d.downstream} pick={(r) => r.from} onSelect={onSelect} empty="No known songs have borrowed from this one yet." />
 
-          <section>
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Listen &amp; read</h3>
+          <section className="rounded-xl bg-white/[0.04] p-3">
+            <h3 className="mb-2 text-sm font-bold text-white">Listen &amp; read</h3>
             <div className="flex flex-wrap gap-2 text-sm">
               <ExtLink href={d.links.spotify}>Listen on Spotify</ExtLink>
               <ExtLink href={d.links.youtube}>Listen on YouTube</ExtLink>
@@ -156,6 +178,7 @@ export function SidePanel({
           </section>
         </div>
       )}
+      </div>
     </aside>
   );
 }
@@ -174,25 +197,31 @@ function RelationList({
   empty: string;
 }) {
   return (
-    <section>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-        {title} {rows.length > 0 && <span className="text-slate-500">({rows.length})</span>}
+    <section className="rounded-xl bg-white/[0.04] p-3">
+      <h3 className="mb-2 text-sm font-bold text-white">
+        {title} {rows.length > 0 && <span className="font-medium text-zinc-500">· {rows.length}</span>}
       </h3>
       {rows.length === 0 ? (
-        <p className="text-sm text-slate-500">{empty}</p>
+        <p className="text-sm text-zinc-500">{empty}</p>
       ) : (
-        <ul className="space-y-1.5">
+        <ul className="-mx-1 space-y-0.5">
           {rows.map((r) => (
             <li key={`${r.from}|${r.to}|${r.type}`}>
               <button
                 type="button"
                 onClick={() => onSelect(pick(r))}
-                className="flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-slate-800/70"
+                className="flex w-full items-center gap-3 rounded-lg px-1.5 py-1.5 text-left text-sm transition hover:bg-white/10"
               >
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ background: RELATION_COLORS[r.type] }} />
-                <span>
-                  <span className="text-slate-100">{r.sentence}</span>
-                  <span className="block text-xs text-slate-500">
+                <span className="relative shrink-0">
+                  <SongArt id={r.song.id} title={r.song.title} size={40} className="!rounded" />
+                  <span
+                    className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full ring-2 ring-[#1c1c1c]"
+                    style={{ background: RELATION_COLORS[r.type], boxShadow: `0 0 6px ${RELATION_COLORS[r.type]}` }}
+                  />
+                </span>
+                <span className="min-w-0">
+                  <span className="line-clamp-2 text-zinc-100">{r.sentence}</span>
+                  <span className="block text-xs text-zinc-500">
                     {r.song.artist}
                     {r.song.year ? ` · ${r.song.year}` : ""} · via {r.source}
                   </span>
@@ -212,20 +241,21 @@ function ExtLink({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="rounded-lg border border-slate-700 px-3 py-1.5 text-slate-200 hover:border-slate-500 hover:bg-slate-800"
+      className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 font-semibold text-zinc-100 transition hover:bg-white/20"
     >
-      {children} ↗
+      {children} <ExternalIcon size={13} className="opacity-70" />
     </a>
   );
 }
 
 function PanelSkeleton() {
   return (
-    <div className="animate-pulse space-y-3 pr-8" aria-label="Loading song details">
-      <div className="h-5 w-2/3 rounded bg-slate-800" />
-      <div className="h-4 w-1/2 rounded bg-slate-800" />
-      <div className="h-6 w-28 rounded-full bg-slate-800" />
-      <div className="h-20 rounded bg-slate-800" />
+    <div className="animate-pulse space-y-3 pr-10" aria-label="Loading song details">
+      <div className="h-24 w-24 rounded-lg bg-white/10" />
+      <div className="h-5 w-2/3 rounded bg-white/10" />
+      <div className="h-4 w-1/2 rounded bg-white/10" />
+      <div className="h-6 w-28 rounded-full bg-white/10" />
+      <div className="h-20 rounded bg-white/10" />
     </div>
   );
 }

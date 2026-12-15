@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MILESTONE, buildInfo } from "@/lib/version";
+import { NavBar } from "@/components/NavBar";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -15,28 +15,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b1020",
+  themeColor: "#000000",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const info = buildInfo();
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
-        <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1020]/90 backdrop-blur">
-          <nav className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 text-sm">
-            <Link href="/" className="flex items-center gap-2 font-semibold text-slate-100">
-              <span aria-hidden className="text-lg">🌳</span>
-              <span>Song Family Tree</span>
-            </Link>
-            <div className="ml-auto flex items-center gap-4 text-slate-300">
-              <Link href="/rankings" className="hover:text-white">Rankings</Link>
-              <Link href="/path" className="hover:text-white">Fun path</Link>
-            </div>
-          </nav>
-        </header>
+      <body className="flex min-h-full flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+        <NavBar />
         <main className="flex flex-1 flex-col">{children}</main>
-        <footer className="border-t border-slate-800 px-4 py-4 text-center text-xs text-slate-500">
+        <footer className="px-4 py-6 text-center text-xs text-zinc-600">
           Milestone {MILESTONE.number}: {MILESTONE.label}
           {info.sha && (
             <>

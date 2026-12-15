@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { SearchIcon } from "./Icons";
+import { SongArt } from "./SongArt";
 
 type Result = { id: string; title: string; artist: string; year?: number; source: "local" | "genius" };
 
@@ -70,6 +72,10 @@ export function SearchBar({
 
   return (
     <div ref={boxRef} className="relative w-full">
+      <SearchIcon
+        size={compact ? 18 : 22}
+        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-zinc-400 ${compact ? "left-3.5" : "left-5"}`}
+      />
       <input
         type="search"
         role="combobox"
@@ -97,20 +103,28 @@ export function SearchBar({
             pick(results[active]);
           } else if (e.key === "Escape") setOpen(false);
         }}
-        className={`w-full rounded-xl border border-slate-700 bg-slate-900 text-slate-100 placeholder:text-slate-500 focus:border-fuchsia-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/30 ${
-          compact ? "px-3 py-2 text-sm" : "px-4 py-3 text-base"
+        className={`w-full rounded-full border border-transparent bg-zinc-900 text-zinc-100 shadow-inner transition placeholder:text-zinc-500 hover:border-zinc-700 hover:bg-zinc-800/80 focus:border-white focus:bg-zinc-800 focus:outline-none [&::-webkit-search-cancel-button]:hidden ${
+          compact ? "h-11 pl-10 pr-4 text-sm" : "h-14 pl-14 pr-6 text-base"
         }`}
       />
-      {loading && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">Searching…</span>}
-      {error && q.trim().length >= 2 && <p className="mt-2 text-sm text-red-300">{error}</p>}
+      {loading && (
+        <span className="absolute right-4 top-1/2 -translate-y-1/2" aria-label="Searching">
+          <span className="eq scale-75" aria-hidden>
+            <i />
+            <i />
+            <i />
+          </span>
+        </span>
+      )}
+      {error && q.trim().length >= 2 && <p className="mt-2 text-sm text-red-400">{error}</p>}
       {open && q.trim().length >= 2 && !loading && (
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-40 mt-2 max-h-80 w-full overflow-auto rounded-xl border border-slate-700 bg-slate-900 py-1 shadow-xl"
+          className="fade-up absolute z-40 mt-2 max-h-96 w-full overflow-auto rounded-xl bg-zinc-900 p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.7)] ring-1 ring-white/10"
         >
           {results.length === 0 && (
-            <li className="px-4 py-3 text-sm text-slate-400">
+            <li className="px-4 py-3 text-sm text-zinc-400">
               No songs found for “{q}”. In seed mode only the bundled lineages are searchable.
             </li>
           )}
@@ -124,16 +138,17 @@ export function SearchBar({
                 pick(r);
               }}
               onMouseEnter={() => setActive(i)}
-              className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2 ${i === active ? "bg-slate-800" : ""}`}
+              className={`flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 ${i === active ? "bg-white/10" : ""}`}
             >
-              <span className="min-w-0">
-                <span className="block truncate text-slate-100">{r.title}</span>
-                <span className="block truncate text-sm text-slate-400">
+              <SongArt id={r.id} title={r.title} size={40} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium text-zinc-100">{r.title}</span>
+                <span className="block truncate text-sm text-zinc-400">
                   {r.artist}
                   {r.year ? ` · ${r.year}` : ""}
                 </span>
               </span>
-              {r.source === "genius" && <span className="shrink-0 text-[10px] uppercase tracking-wide text-slate-500">Genius</span>}
+              {r.source === "genius" && <span className="shrink-0 text-[10px] uppercase tracking-wide text-zinc-500">Genius</span>}
             </li>
           ))}
         </ul>

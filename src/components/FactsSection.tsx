@@ -19,7 +19,7 @@ function SourceLink({ url }: { url: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="ml-1 whitespace-nowrap text-xs text-fuchsia-300 hover:underline"
+      className="ml-1 whitespace-nowrap text-xs text-accent hover:underline"
       title={url}
     >
       source: {hostLabel(url)} ↗
@@ -48,26 +48,26 @@ export function FactsSection({ songId }: { songId: string }) {
   const current = state?.id === songId ? state : null;
 
   return (
-    <section aria-live="polite">
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">History &amp; cool facts</h3>
+    <section aria-live="polite" className="rounded-xl bg-white/[0.04] p-3">
+      <h3 className="mb-2 text-sm font-bold text-white">History &amp; cool facts</h3>
       {!current && (
         <div className="animate-pulse space-y-2" aria-label="Loading history">
-          <div className="h-3 rounded bg-slate-800" />
-          <div className="h-3 w-5/6 rounded bg-slate-800" />
-          <div className="h-3 w-2/3 rounded bg-slate-800" />
+          <div className="h-3 rounded bg-white/10" />
+          <div className="h-3 w-5/6 rounded bg-white/10" />
+          <div className="h-3 w-2/3 rounded bg-white/10" />
         </div>
       )}
       {current?.error && (
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-zinc-400">
           {current.error}{" "}
-          <button type="button" onClick={() => setRetry((r) => r + 1)} className="text-fuchsia-300 hover:underline">
+          <button type="button" onClick={() => setRetry((r) => r + 1)} className="text-accent hover:underline">
             Retry
           </button>
         </p>
       )}
-      {current?.data && current.data.status === "none" && <p className="text-sm text-slate-500">No history found yet.</p>}
+      {current?.data && current.data.status === "none" && <p className="text-sm text-zinc-500">No history found yet.</p>}
       {current?.data && current.data.status === "ok" && (
-        <div className="space-y-3 text-sm leading-relaxed text-slate-200">
+        <div className="space-y-3 text-sm leading-relaxed text-zinc-200">
           {current.data.history && (
             <p>
               {current.data.history.text}
@@ -78,7 +78,7 @@ export function FactsSection({ songId }: { songId: string }) {
             <ul className="space-y-2">
               {current.data.facts.map((f, i) => (
                 <li key={i} className="flex gap-2">
-                  <span aria-hidden className="text-fuchsia-300">✦</span>
+                  <span aria-hidden className="text-accent">✦</span>
                   <span>
                     {f.text}
                     <SourceLink url={f.sourceUrl} />
@@ -87,7 +87,7 @@ export function FactsSection({ songId }: { songId: string }) {
               ))}
             </ul>
           )}
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-zinc-500">
             {current.data.generator === "claude"
               ? "Summarized by Claude using only the linked sources."
               : "Excerpt from the linked source. Add an Anthropic API key for summarized facts."}

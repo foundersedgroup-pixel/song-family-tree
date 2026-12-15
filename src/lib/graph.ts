@@ -135,14 +135,14 @@ export function buildGraph(
       generation: parent.generation + (dir === "up" ? -1 : 1),
       moreFor: parentId,
       moreCount: ids.size,
-      year: parent.year !== undefined ? parent.year + (dir === "up" ? -1 : 1) : undefined,
+      moreDir: dir,
     });
     edges.set(`${moreId}|edge`, {
       id: `${moreId}|edge`,
       source: dir === "up" ? moreId : parentId,
       target: dir === "up" ? parentId : moreId,
       type: "more",
-      label: `${ids.size} more ${dir === "up" ? "sources" : "descendants"} — open “${parent.title}” to see them`,
+      label: `${ids.size} more ${dir === "up" ? "sources" : "descendants"}. Open “${parent.title}” to see them`,
     });
   }
 

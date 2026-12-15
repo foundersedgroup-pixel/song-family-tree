@@ -66,6 +66,7 @@ export type GraphNode = {
   /** For "+N more" nodes: the song whose overflow this represents. */
   moreFor?: string;
   moreCount?: number;
+  moreDir?: "up" | "down";
 };
 
 export type GraphEdge = {

@@ -1,0 +1,1049 @@
+{
+  "songs": [
+    {
+      "id": "the-winstons--amen-brother",
+      "title": "Amen, Brother",
+      "artist": "The Winstons",
+      "year": 1969
+    },
+    {
+      "id": "mantronix--king-of-the-beats",
+      "title": "King of the Beats",
+      "artist": "Mantronix",
+      "year": 1988
+    },
+    {
+      "id": "n-w-a--straight-outta-compton",
+      "title": "Straight Outta Compton",
+      "artist": "N.W.A",
+      "year": 1988
+    },
+    {
+      "id": "shy-fx-and-uk-apache--original-nuttah",
+      "title": "Original Nuttah",
+      "artist": "Shy FX & UK Apache",
+      "year": 1994
+    },
+    {
+      "id": "oasis--d-you-know-what-i-mean",
+      "title": "D'You Know What I Mean?",
+      "artist": "Oasis",
+      "year": 1997
+    },
+    {
+      "id": "james-brown--funky-drummer",
+      "title": "Funky Drummer",
+      "artist": "James Brown",
+      "year": 1970
+    },
+    {
+      "id": "public-enemy--fight-the-power",
+      "title": "Fight the Power",
+      "artist": "Public Enemy",
+      "year": 1989
+    },
+    {
+      "id": "sinead-o-connor--i-am-stretched-on-your-grave",
+      "title": "I Am Stretched on Your Grave",
+      "artist": "Sinéad O'Connor",
+      "year": 1990
+    },
+    {
+      "id": "ll-cool-j--mama-said-knock-you-out",
+      "title": "Mama Said Knock You Out",
+      "artist": "LL Cool J",
+      "year": 1990
+    },
+    {
+      "id": "george-michael--freedom-90",
+      "title": "Freedom! '90",
+      "artist": "George Michael",
+      "year": 1990
+    },
+    {
+      "id": "queen-and-david-bowie--under-pressure",
+      "title": "Under Pressure",
+      "artist": "Queen & David Bowie",
+      "year": 1981
+    },
+    {
+      "id": "vanilla-ice--ice-ice-baby",
+      "title": "Ice Ice Baby",
+      "artist": "Vanilla Ice",
+      "year": 1990
+    },
+    {
+      "id": "my-chemical-romance-and-the-used--under-pressure",
+      "title": "Under Pressure",
+      "artist": "My Chemical Romance & The Used",
+      "year": 2005
+    },
+    {
+      "id": "stevie-wonder--pastime-paradise",
+      "title": "Pastime Paradise",
+      "artist": "Stevie Wonder",
+      "year": 1976
+    },
+    {
+      "id": "coolio-feat-l-v--gangsta-s-paradise",
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio feat. L.V.",
+      "year": 1995
+    },
+    {
+      "id": "weird-al-yankovic--amish-paradise",
+      "title": "Amish Paradise",
+      "artist": "\"Weird Al\" Yankovic",
+      "year": 1996
+    },
+    {
+      "id": "the-police--every-breath-you-take",
+      "title": "Every Breath You Take",
+      "artist": "The Police",
+      "year": 1983
+    },
+    {
+      "id": "puff-daddy-and-faith-evans-feat-112--i-ll-be-missing-you",
+      "title": "I'll Be Missing You",
+      "artist": "Puff Daddy & Faith Evans feat. 112",
+      "year": 1997
+    },
+    {
+      "id": "chic--good-times",
+      "title": "Good Times",
+      "artist": "Chic",
+      "year": 1979
+    },
+    {
+      "id": "the-sugarhill-gang--rapper-s-delight",
+      "title": "Rapper's Delight",
+      "artist": "The Sugarhill Gang",
+      "year": 1979
+    },
+    {
+      "id": "grandmaster-flash--the-adventures-of-grandmaster-flash-on-the-wheels-of-steel",
+      "title": "The Adventures of Grandmaster Flash on the Wheels of Steel",
+      "artist": "Grandmaster Flash",
+      "year": 1981
+    },
+    {
+      "id": "rick-james--super-freak",
+      "title": "Super Freak",
+      "artist": "Rick James",
+      "year": 1981
+    },
+    {
+      "id": "mc-hammer--u-can-t-touch-this",
+      "title": "U Can't Touch This",
+      "artist": "MC Hammer",
+      "year": 1990
+    },
+    {
+      "id": "nicki-minaj--super-freaky-girl",
+      "title": "Super Freaky Girl",
+      "artist": "Nicki Minaj",
+      "year": 2022
+    },
+    {
+      "id": "blackstreet-feat-dr-dre--no-diggity",
+      "title": "No Diggity",
+      "artist": "Blackstreet feat. Dr. Dre",
+      "year": 1996
+    },
+    {
+      "id": "bill-withers--grandma-s-hands",
+      "title": "Grandma's Hands",
+      "artist": "Bill Withers",
+      "year": 1971
+    },
+    {
+      "id": "ice-cube--it-was-a-good-day",
+      "title": "It Was a Good Day",
+      "artist": "Ice Cube",
+      "year": 1992
+    },
+    {
+      "id": "the-isley-brothers--footsteps-in-the-dark",
+      "title": "Footsteps in the Dark",
+      "artist": "The Isley Brothers",
+      "year": 1977
+    },
+    {
+      "id": "sting--shape-of-my-heart",
+      "title": "Shape of My Heart",
+      "artist": "Sting",
+      "year": 1993
+    },
+    {
+      "id": "nas--the-message",
+      "title": "The Message",
+      "artist": "Nas",
+      "year": 1996
+    },
+    {
+      "id": "craig-david-feat-sting--rise-and-fall",
+      "title": "Rise & Fall",
+      "artist": "Craig David feat. Sting",
+      "year": 2002
+    },
+    {
+      "id": "juice-wrld--lucid-dreams",
+      "title": "Lucid Dreams",
+      "artist": "Juice WRLD",
+      "year": 2018
+    },
+    {
+      "id": "the-rolling-stones--the-last-time",
+      "title": "The Last Time",
+      "artist": "The Rolling Stones",
+      "year": 1965
+    },
+    {
+      "id": "the-andrew-oldham-orchestra--the-last-time",
+      "title": "The Last Time",
+      "artist": "The Andrew Oldham Orchestra",
+      "year": 1966
+    },
+    {
+      "id": "the-verve--bitter-sweet-symphony",
+      "title": "Bitter Sweet Symphony",
+      "artist": "The Verve",
+      "year": 1997
+    },
+    {
+      "id": "daft-punk--harder-better-faster-stronger",
+      "title": "Harder, Better, Faster, Stronger",
+      "artist": "Daft Punk",
+      "year": 2001
+    },
+    {
+      "id": "edwin-birdsong--cola-bottle-baby",
+      "title": "Cola Bottle Baby",
+      "artist": "Edwin Birdsong",
+      "year": 1979
+    },
+    {
+      "id": "kanye-west--stronger",
+      "title": "Stronger",
+      "artist": "Kanye West",
+      "year": 2007
+    },
+    {
+      "id": "kanye-west-feat-jamie-foxx--gold-digger",
+      "title": "Gold Digger",
+      "artist": "Kanye West feat. Jamie Foxx",
+      "year": 2005
+    },
+    {
+      "id": "ray-charles--i-got-a-woman",
+      "title": "I Got a Woman",
+      "artist": "Ray Charles",
+      "year": 1954
+    },
+    {
+      "id": "afrika-bambaataa-and-the-soulsonic-force--planet-rock",
+      "title": "Planet Rock",
+      "artist": "Afrika Bambaataa & the Soulsonic Force",
+      "year": 1982
+    },
+    {
+      "id": "kraftwerk--trans-europe-express",
+      "title": "Trans-Europe Express",
+      "artist": "Kraftwerk",
+      "year": 1977
+    },
+    {
+      "id": "kraftwerk--numbers",
+      "title": "Numbers",
+      "artist": "Kraftwerk",
+      "year": 1981
+    },
+    {
+      "id": "de-la-soul--say-no-go",
+      "title": "Say No Go",
+      "artist": "De La Soul",
+      "year": 1989
+    },
+    {
+      "id": "hall-and-oates--i-can-t-go-for-that-no-can-do",
+      "title": "I Can't Go for That (No Can Do)",
+      "artist": "Hall & Oates",
+      "year": 1981
+    },
+    {
+      "id": "eminem--my-name-is",
+      "title": "My Name Is",
+      "artist": "Eminem",
+      "year": 1999
+    },
+    {
+      "id": "labi-siffre--i-got-the",
+      "title": "I Got The...",
+      "artist": "Labi Siffre",
+      "year": 1975
+    },
+    {
+      "id": "the-notorious-b-i-g--juicy",
+      "title": "Juicy",
+      "artist": "The Notorious B.I.G.",
+      "year": 1994
+    },
+    {
+      "id": "mtume--juicy-fruit",
+      "title": "Juicy Fruit",
+      "artist": "Mtume",
+      "year": 1983
+    },
+    {
+      "id": "dr-dre-feat-snoop-doggy-dogg--nuthin-but-a-g-thang",
+      "title": "Nuthin' but a 'G' Thang",
+      "artist": "Dr. Dre feat. Snoop Doggy Dogg",
+      "year": 1992
+    },
+    {
+      "id": "leon-haywood--i-want-a-do-something-freaky-to-you",
+      "title": "I Want'a Do Something Freaky to You",
+      "artist": "Leon Haywood",
+      "year": 1975
+    },
+    {
+      "id": "beyonce-feat-jay-z--crazy-in-love",
+      "title": "Crazy in Love",
+      "artist": "Beyoncé feat. Jay-Z",
+      "year": 2003
+    },
+    {
+      "id": "the-chi-lites--are-you-my-woman-tell-me-so",
+      "title": "Are You My Woman? (Tell Me So)",
+      "artist": "The Chi-Lites",
+      "year": 1970
+    },
+    {
+      "id": "fugees--ready-or-not",
+      "title": "Ready or Not",
+      "artist": "Fugees",
+      "year": 1996
+    },
+    {
+      "id": "enya--boadicea",
+      "title": "Boadicea",
+      "artist": "Enya",
+      "year": 1987
+    },
+    {
+      "id": "eminem-feat-dido--stan",
+      "title": "Stan",
+      "artist": "Eminem feat. Dido",
+      "year": 2000
+    },
+    {
+      "id": "dido--thank-you",
+      "title": "Thank You",
+      "artist": "Dido",
+      "year": 1998
+    },
+    {
+      "id": "madonna--hung-up",
+      "title": "Hung Up",
+      "artist": "Madonna",
+      "year": 2005
+    },
+    {
+      "id": "abba--gimme-gimme-gimme-a-man-after-midnight",
+      "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+      "artist": "ABBA",
+      "year": 1979
+    },
+    {
+      "id": "flo-rida-feat-kesha--right-round",
+      "title": "Right Round",
+      "artist": "Flo Rida feat. Kesha",
+      "year": 2009
+    },
+    {
+      "id": "dead-or-alive--you-spin-me-round-like-a-record",
+      "title": "You Spin Me Round (Like a Record)",
+      "artist": "Dead or Alive",
+      "year": 1984
+    },
+    {
+      "id": "lil-nas-x--old-town-road",
+      "title": "Old Town Road",
+      "artist": "Lil Nas X",
+      "year": 2018
+    },
+    {
+      "id": "nine-inch-nails--34-ghosts-iv",
+      "title": "34 Ghosts IV",
+      "artist": "Nine Inch Nails",
+      "year": 2008
+    },
+    {
+      "id": "lil-nas-x-feat-billy-ray-cyrus--old-town-road-remix",
+      "title": "Old Town Road (Remix)",
+      "artist": "Lil Nas X feat. Billy Ray Cyrus",
+      "year": 2019
+    },
+    {
+      "id": "gloria-jones--tainted-love",
+      "title": "Tainted Love",
+      "artist": "Gloria Jones",
+      "year": 1964
+    },
+    {
+      "id": "soft-cell--tainted-love",
+      "title": "Tainted Love",
+      "artist": "Soft Cell",
+      "year": 1981
+    },
+    {
+      "id": "marilyn-manson--tainted-love",
+      "title": "Tainted Love",
+      "artist": "Marilyn Manson",
+      "year": 2001
+    },
+    {
+      "id": "rihanna--sos",
+      "title": "SOS",
+      "artist": "Rihanna",
+      "year": 2006
+    },
+    {
+      "id": "leonard-cohen--hallelujah",
+      "title": "Hallelujah",
+      "artist": "Leonard Cohen",
+      "year": 1984
+    },
+    {
+      "id": "john-cale--hallelujah",
+      "title": "Hallelujah",
+      "artist": "John Cale",
+      "year": 1991
+    },
+    {
+      "id": "jeff-buckley--hallelujah",
+      "title": "Hallelujah",
+      "artist": "Jeff Buckley",
+      "year": 1994
+    },
+    {
+      "id": "whitney-houston--i-will-always-love-you",
+      "title": "I Will Always Love You",
+      "artist": "Whitney Houston",
+      "year": 1992
+    },
+    {
+      "id": "dolly-parton--i-will-always-love-you",
+      "title": "I Will Always Love You",
+      "artist": "Dolly Parton",
+      "year": 1974
+    },
+    {
+      "id": "sinead-o-connor--nothing-compares-2-u",
+      "title": "Nothing Compares 2 U",
+      "artist": "Sinéad O'Connor",
+      "year": 1990
+    },
+    {
+      "id": "the-family--nothing-compares-2-u",
+      "title": "Nothing Compares 2 U",
+      "artist": "The Family",
+      "year": 1985
+    },
+    {
+      "id": "john-lennon--stand-by-me",
+      "title": "Stand by Me",
+      "artist": "John Lennon",
+      "year": 1975
+    },
+    {
+      "id": "ben-e-king--stand-by-me",
+      "title": "Stand by Me",
+      "artist": "Ben E. King",
+      "year": 1961
+    },
+    {
+      "id": "johnny-cash--hurt",
+      "title": "Hurt",
+      "artist": "Johnny Cash",
+      "year": 2002
+    },
+    {
+      "id": "nine-inch-nails--hurt",
+      "title": "Hurt",
+      "artist": "Nine Inch Nails",
+      "year": 1994
+    },
+    {
+      "id": "the-jimi-hendrix-experience--all-along-the-watchtower",
+      "title": "All Along the Watchtower",
+      "artist": "The Jimi Hendrix Experience",
+      "year": 1968
+    },
+    {
+      "id": "bob-dylan--all-along-the-watchtower",
+      "title": "All Along the Watchtower",
+      "artist": "Bob Dylan",
+      "year": 1967
+    },
+    {
+      "id": "weezer--africa",
+      "title": "Africa",
+      "artist": "Weezer",
+      "year": 2018
+    },
+    {
+      "id": "toto--africa",
+      "title": "Africa",
+      "artist": "Toto",
+      "year": 1982
+    },
+    {
+      "id": "mark-ronson-feat-amy-winehouse--valerie",
+      "title": "Valerie",
+      "artist": "Mark Ronson feat. Amy Winehouse",
+      "year": 2007
+    },
+    {
+      "id": "the-zutons--valerie",
+      "title": "Valerie",
+      "artist": "The Zutons",
+      "year": 2006
+    }
+  ],
+  "relations": [
+    {
+      "from": "mantronix--king-of-the-beats",
+      "to": "the-winstons--amen-brother",
+      "type": "sample",
+      "element": "drum break",
+      "source": "seed"
+    },
+    {
+      "from": "n-w-a--straight-outta-compton",
+      "to": "the-winstons--amen-brother",
+      "type": "sample",
+      "element": "drum break",
+      "source": "seed"
+    },
+    {
+      "from": "shy-fx-and-uk-apache--original-nuttah",
+      "to": "the-winstons--amen-brother",
+      "type": "sample",
+      "element": "drum break",
+      "source": "seed"
+    },
+    {
+      "from": "oasis--d-you-know-what-i-mean",
+      "to": "the-winstons--amen-brother",
+      "type": "sample",
+      "element": "drum break",
+      "source": "seed"
+    },
+    {
+      "from": "public-enemy--fight-the-power",
+      "to": "james-brown--funky-drummer",
+      "type": "sample",
+      "element": "drum break",
+      "source": "seed"
+    },
+    {
+      "from": "sinead-o-connor--i-am-stretched-on-your-grave",
+      "to": "james-brown--funky-drummer",
+      "type": "sample",
+      "element": "drum break",
+      "source": "seed"
+    },
+    {
+      "from": "ll-cool-j--mama-said-knock-you-out",
+      "to": "james-brown--funky-drummer",
+      "type": "sample",
+      "element": "drum break",
+      "source": "seed"
+    },
+    {
+      "from": "george-michael--freedom-90",
+      "to": "james-brown--funky-drummer",
+      "type": "sample",
+      "element": "drum loop",
+      "source": "seed"
+    },
+    {
+      "from": "vanilla-ice--ice-ice-baby",
+      "to": "queen-and-david-bowie--under-pressure",
+      "type": "sample",
+      "element": "bassline riff",
+      "source": "seed"
+    },
+    {
+      "from": "my-chemical-romance-and-the-used--under-pressure",
+      "to": "queen-and-david-bowie--under-pressure",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "coolio-feat-l-v--gangsta-s-paradise",
+      "to": "stevie-wonder--pastime-paradise",
+      "type": "interpolation",
+      "element": "chorus melody and instrumental",
+      "source": "seed"
+    },
+    {
+      "from": "weird-al-yankovic--amish-paradise",
+      "to": "coolio-feat-l-v--gangsta-s-paradise",
+      "type": "cover",
+      "element": "parody",
+      "source": "seed"
+    },
+    {
+      "from": "puff-daddy-and-faith-evans-feat-112--i-ll-be-missing-you",
+      "to": "the-police--every-breath-you-take",
+      "type": "sample",
+      "element": "guitar riff",
+      "source": "seed"
+    },
+    {
+      "from": "puff-daddy-and-faith-evans-feat-112--i-ll-be-missing-you",
+      "to": "the-police--every-breath-you-take",
+      "type": "interpolation",
+      "element": "chorus melody",
+      "source": "seed"
+    },
+    {
+      "from": "the-sugarhill-gang--rapper-s-delight",
+      "to": "chic--good-times",
+      "type": "replay",
+      "element": "bassline",
+      "source": "seed"
+    },
+    {
+      "from": "grandmaster-flash--the-adventures-of-grandmaster-flash-on-the-wheels-of-steel",
+      "to": "chic--good-times",
+      "type": "sample",
+      "element": "bassline",
+      "source": "seed"
+    },
+    {
+      "from": "mc-hammer--u-can-t-touch-this",
+      "to": "rick-james--super-freak",
+      "type": "sample",
+      "element": "main riff",
+      "source": "seed"
+    },
+    {
+      "from": "nicki-minaj--super-freaky-girl",
+      "to": "rick-james--super-freak",
+      "type": "sample",
+      "element": "main riff",
+      "source": "seed"
+    },
+    {
+      "from": "nicki-minaj--super-freaky-girl",
+      "to": "rick-james--super-freak",
+      "type": "interpolation",
+      "element": "chorus hook",
+      "source": "seed"
+    },
+    {
+      "from": "blackstreet-feat-dr-dre--no-diggity",
+      "to": "bill-withers--grandma-s-hands",
+      "type": "sample",
+      "element": "vocal snippet and piano",
+      "source": "seed"
+    },
+    {
+      "from": "ice-cube--it-was-a-good-day",
+      "to": "the-isley-brothers--footsteps-in-the-dark",
+      "type": "sample",
+      "element": "instrumental loop",
+      "source": "seed"
+    },
+    {
+      "from": "nas--the-message",
+      "to": "sting--shape-of-my-heart",
+      "type": "sample",
+      "element": "guitar riff",
+      "source": "seed"
+    },
+    {
+      "from": "craig-david-feat-sting--rise-and-fall",
+      "to": "sting--shape-of-my-heart",
+      "type": "sample",
+      "element": "guitar riff",
+      "source": "seed"
+    },
+    {
+      "from": "juice-wrld--lucid-dreams",
+      "to": "sting--shape-of-my-heart",
+      "type": "sample",
+      "element": "guitar riff",
+      "source": "seed"
+    },
+    {
+      "from": "the-andrew-oldham-orchestra--the-last-time",
+      "to": "the-rolling-stones--the-last-time",
+      "type": "cover",
+      "element": "orchestral version",
+      "source": "seed"
+    },
+    {
+      "from": "the-verve--bitter-sweet-symphony",
+      "to": "the-andrew-oldham-orchestra--the-last-time",
+      "type": "sample",
+      "element": "string hook",
+      "source": "seed"
+    },
+    {
+      "from": "daft-punk--harder-better-faster-stronger",
+      "to": "edwin-birdsong--cola-bottle-baby",
+      "type": "sample",
+      "element": "keyboard riff",
+      "source": "seed"
+    },
+    {
+      "from": "kanye-west--stronger",
+      "to": "daft-punk--harder-better-faster-stronger",
+      "type": "sample",
+      "element": "vocal hook",
+      "source": "seed"
+    },
+    {
+      "from": "kanye-west-feat-jamie-foxx--gold-digger",
+      "to": "ray-charles--i-got-a-woman",
+      "type": "sample",
+      "element": "vocal line",
+      "source": "seed"
+    },
+    {
+      "from": "afrika-bambaataa-and-the-soulsonic-force--planet-rock",
+      "to": "kraftwerk--trans-europe-express",
+      "type": "interpolation",
+      "element": "melody",
+      "source": "seed"
+    },
+    {
+      "from": "afrika-bambaataa-and-the-soulsonic-force--planet-rock",
+      "to": "kraftwerk--numbers",
+      "type": "replay",
+      "element": "drum pattern",
+      "source": "seed"
+    },
+    {
+      "from": "de-la-soul--say-no-go",
+      "to": "hall-and-oates--i-can-t-go-for-that-no-can-do",
+      "type": "sample",
+      "element": "instrumental groove",
+      "source": "seed"
+    },
+    {
+      "from": "eminem--my-name-is",
+      "to": "labi-siffre--i-got-the",
+      "type": "sample",
+      "element": "bass and keyboard riff",
+      "source": "seed"
+    },
+    {
+      "from": "the-notorious-b-i-g--juicy",
+      "to": "mtume--juicy-fruit",
+      "type": "sample",
+      "element": "instrumental",
+      "source": "seed"
+    },
+    {
+      "from": "dr-dre-feat-snoop-doggy-dogg--nuthin-but-a-g-thang",
+      "to": "leon-haywood--i-want-a-do-something-freaky-to-you",
+      "type": "sample",
+      "element": "instrumental groove",
+      "source": "seed"
+    },
+    {
+      "from": "beyonce-feat-jay-z--crazy-in-love",
+      "to": "the-chi-lites--are-you-my-woman-tell-me-so",
+      "type": "sample",
+      "element": "horn hook",
+      "source": "seed"
+    },
+    {
+      "from": "fugees--ready-or-not",
+      "to": "enya--boadicea",
+      "type": "sample",
+      "element": "vocal backdrop",
+      "source": "seed"
+    },
+    {
+      "from": "eminem-feat-dido--stan",
+      "to": "dido--thank-you",
+      "type": "sample",
+      "element": "chorus",
+      "source": "seed"
+    },
+    {
+      "from": "madonna--hung-up",
+      "to": "abba--gimme-gimme-gimme-a-man-after-midnight",
+      "type": "sample",
+      "element": "synth hook",
+      "source": "seed"
+    },
+    {
+      "from": "flo-rida-feat-kesha--right-round",
+      "to": "dead-or-alive--you-spin-me-round-like-a-record",
+      "type": "interpolation",
+      "element": "chorus hook",
+      "source": "seed"
+    },
+    {
+      "from": "lil-nas-x--old-town-road",
+      "to": "nine-inch-nails--34-ghosts-iv",
+      "type": "sample",
+      "element": "banjo loop",
+      "source": "seed"
+    },
+    {
+      "from": "lil-nas-x-feat-billy-ray-cyrus--old-town-road-remix",
+      "to": "lil-nas-x--old-town-road",
+      "type": "remix",
+      "source": "seed"
+    },
+    {
+      "from": "soft-cell--tainted-love",
+      "to": "gloria-jones--tainted-love",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "marilyn-manson--tainted-love",
+      "to": "gloria-jones--tainted-love",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "rihanna--sos",
+      "to": "soft-cell--tainted-love",
+      "type": "sample",
+      "element": "synth riff",
+      "source": "seed"
+    },
+    {
+      "from": "john-cale--hallelujah",
+      "to": "leonard-cohen--hallelujah",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "jeff-buckley--hallelujah",
+      "to": "leonard-cohen--hallelujah",
+      "type": "cover",
+      "element": "after John Cale's arrangement",
+      "source": "seed"
+    },
+    {
+      "from": "whitney-houston--i-will-always-love-you",
+      "to": "dolly-parton--i-will-always-love-you",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "sinead-o-connor--nothing-compares-2-u",
+      "to": "the-family--nothing-compares-2-u",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "john-lennon--stand-by-me",
+      "to": "ben-e-king--stand-by-me",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "johnny-cash--hurt",
+      "to": "nine-inch-nails--hurt",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "the-jimi-hendrix-experience--all-along-the-watchtower",
+      "to": "bob-dylan--all-along-the-watchtower",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "weezer--africa",
+      "to": "toto--africa",
+      "type": "cover",
+      "source": "seed"
+    },
+    {
+      "from": "mark-ronson-feat-amy-winehouse--valerie",
+      "to": "the-zutons--valerie",
+      "type": "cover",
+      "source": "seed"
+    }
+  ],
+  "lineages": [
+    {
+      "id": "the-amen-break",
+      "name": "The Amen break",
+      "root": "the-winstons--amen-brother"
+    },
+    {
+      "id": "funky-drummer",
+      "name": "Funky Drummer",
+      "root": "james-brown--funky-drummer"
+    },
+    {
+      "id": "under-pressure",
+      "name": "Under Pressure",
+      "root": "queen-and-david-bowie--under-pressure"
+    },
+    {
+      "id": "pastime-paradise",
+      "name": "Pastime Paradise",
+      "root": "coolio-feat-l-v--gangsta-s-paradise"
+    },
+    {
+      "id": "every-breath-you-take",
+      "name": "Every Breath You Take",
+      "root": "puff-daddy-and-faith-evans-feat-112--i-ll-be-missing-you"
+    },
+    {
+      "id": "good-times",
+      "name": "Good Times",
+      "root": "chic--good-times"
+    },
+    {
+      "id": "super-freak",
+      "name": "Super Freak",
+      "root": "rick-james--super-freak"
+    },
+    {
+      "id": "grandma-s-hands",
+      "name": "Grandma's Hands",
+      "root": "bill-withers--grandma-s-hands"
+    },
+    {
+      "id": "footsteps-in-the-dark",
+      "name": "Footsteps in the Dark",
+      "root": "ice-cube--it-was-a-good-day"
+    },
+    {
+      "id": "shape-of-my-heart",
+      "name": "Shape of My Heart",
+      "root": "sting--shape-of-my-heart"
+    },
+    {
+      "id": "bitter-sweet-symphony",
+      "name": "Bitter Sweet Symphony",
+      "root": "the-verve--bitter-sweet-symphony"
+    },
+    {
+      "id": "harder-better-faster-stronger",
+      "name": "Harder, Better, Faster, Stronger",
+      "root": "daft-punk--harder-better-faster-stronger"
+    },
+    {
+      "id": "i-got-a-woman",
+      "name": "I Got a Woman",
+      "root": "ray-charles--i-got-a-woman"
+    },
+    {
+      "id": "planet-rock",
+      "name": "Planet Rock",
+      "root": "afrika-bambaataa-and-the-soulsonic-force--planet-rock"
+    },
+    {
+      "id": "i-can-t-go-for-that",
+      "name": "I Can't Go for That",
+      "root": "hall-and-oates--i-can-t-go-for-that-no-can-do"
+    },
+    {
+      "id": "my-name-is",
+      "name": "My Name Is",
+      "root": "eminem--my-name-is"
+    },
+    {
+      "id": "juicy",
+      "name": "Juicy",
+      "root": "the-notorious-b-i-g--juicy"
+    },
+    {
+      "id": "nuthin-but-a-g-thang",
+      "name": "Nuthin' but a 'G' Thang",
+      "root": "dr-dre-feat-snoop-doggy-dogg--nuthin-but-a-g-thang"
+    },
+    {
+      "id": "crazy-in-love",
+      "name": "Crazy in Love",
+      "root": "beyonce-feat-jay-z--crazy-in-love"
+    },
+    {
+      "id": "ready-or-not",
+      "name": "Ready or Not",
+      "root": "fugees--ready-or-not"
+    },
+    {
+      "id": "stan",
+      "name": "Stan",
+      "root": "eminem-feat-dido--stan"
+    },
+    {
+      "id": "hung-up",
+      "name": "Hung Up",
+      "root": "madonna--hung-up"
+    },
+    {
+      "id": "right-round",
+      "name": "Right Round",
+      "root": "flo-rida-feat-kesha--right-round"
+    },
+    {
+      "id": "old-town-road",
+      "name": "Old Town Road",
+      "root": "lil-nas-x--old-town-road"
+    },
+    {
+      "id": "tainted-love",
+      "name": "Tainted Love",
+      "root": "soft-cell--tainted-love"
+    },
+    {
+      "id": "hallelujah",
+      "name": "Hallelujah",
+      "root": "leonard-cohen--hallelujah"
+    },
+    {
+      "id": "i-will-always-love-you",
+      "name": "I Will Always Love You",
+      "root": "dolly-parton--i-will-always-love-you"
+    },
+    {
+      "id": "nothing-compares-2-u",
+      "name": "Nothing Compares 2 U",
+      "root": "sinead-o-connor--nothing-compares-2-u"
+    },
+    {
+      "id": "stand-by-me",
+      "name": "Stand by Me",
+      "root": "ben-e-king--stand-by-me"
+    },
+    {
+      "id": "hurt",
+      "name": "Hurt",
+      "root": "johnny-cash--hurt"
+    },
+    {
+      "id": "all-along-the-watchtower",
+      "name": "All Along the Watchtower",
+      "root": "bob-dylan--all-along-the-watchtower"
+    },
+    {
+      "id": "africa",
+      "name": "Africa",
+      "root": "toto--africa"
+    },
+    {
+      "id": "valerie",
+      "name": "Valerie",
+      "root": "the-zutons--valerie"
+    }
+  ]
+}

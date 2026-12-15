@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { seed } from "@/lib/store";
+import { SearchBar } from "@/components/SearchBar";
+import { RandomLineageButton } from "@/components/RandomLineageButton";
 
 export default function Home() {
   const byId = new Map(seed.songs.map((s) => [s.id, s]));
@@ -11,6 +13,12 @@ export default function Home() {
           See what a song sampled, interpolated or covered, and which later songs borrowed from it. Every song gets an
           originality rating.
         </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div className="flex-1">
+            <SearchBar autoFocus />
+          </div>
+          <RandomLineageButton />
+        </div>
       </section>
       <section>
         <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400">Famous lineages</h2>

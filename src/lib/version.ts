@@ -1,4 +1,4 @@
-export const MILESTONE = { number: 1, label: "Scaffold + seed mode" };
+export const MILESTONE = { number: 2, label: "Live data + search" };
 
 export function buildInfo() {
   const sha = process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_COMMIT_SHA ?? "";
